@@ -13,17 +13,18 @@ Waterfall. The app is small, and its features are clear from the start. Each ste
 ## Members and Tasks
 | Member | Tasks |
 | --- | --- |
-| Muhammad Faqih | Requirements, testing, code |
-| Muhammad Faza Ismail | Use case, design, code |
-| Both | Plan, implementation review, final documentation |
+| Muhammad Faqih | Requirements, testing |
+| Muhammad Faza Ismail | Use case, design |
+| Both | Plan, code, final documentation |
 
 ## Schedule
-| Day | Step | Output |
+
+| Date | Step | Output |
 | --- | --- | --- |
-| 1-2 | Plan | `01_plan.md` |
-| 3-4 | Requirements | `02_requirements.md` |
-| 5-6 | Use case | `use_cases.md` |
-| 7-8 | Design | `04_design.md` |
-| 9-12 | Implementation | CLI source code |
-| 13-14 | Testing | `05_testing.md` |
-| 15 | Review and final documentation | Completed app and documentation |
+| 7 December | Plan | `01_plan.md` |
+| 13 December | Requirements | `02_requirements.md` | 
+| 13 December | Use case | `03_use_case/` |
+| 13 December | Design | `04_design.md` |
+| 13 December | Implementation | Working CLI source code |
+| 13 December | Testing and bug fixing | `05_testing.md` and tested CLI |
+| 14 December | Review, final checks, and submission | Completed project |
