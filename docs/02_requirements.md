@@ -12,3 +12,4 @@
 | R6 | Confirmed orders are saved and remain available after the application restarts. |
 | R7 | Company staff can view all confirmed orders, including customer names and order details. |
 | R8 | Company staff can update the status of a confirmed order to Prepared. |
+| R9 | Customer can view their confirmed orders preparation status. |
