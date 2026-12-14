@@ -97,9 +97,13 @@ def find_orders_by_customer_name(customer_name):
 def update_order_status(order_id, new_status):
     """Update and save the status of an order identified by Order ID."""
     orders = load_orders()
+    normalized_id = order_id.strip().casefold()
 
     for order in orders:
-        if order.get("order_id", "").casefold() == order_id.casefold():
+        if order.get("order_id", "").casefold() == normalized_id:
+            if order.get("status") == new_status:
+                return "already_prepared"
+
             order["status"] = new_status
             if save_orders(orders):
                 return "updated"

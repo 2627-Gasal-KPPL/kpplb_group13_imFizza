@@ -42,6 +42,8 @@ def manage_orders():
                 print("Order status updated to Prepared.")
             elif result == "not_found":
                 print("Order not found.")
+            elif result == "already_prepared":
+                print("Order is already prepared.")
             else:
                 print("Could not save the updated order.")
         elif choice == "0":

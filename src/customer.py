@@ -16,18 +16,27 @@ MENU = [
 ]
 
 
-def read_integer(prompt, minimum=None, maximum=None):
+def read_integer(
+    prompt,
+    minimum=None,
+    maximum=None,
+    range_error="Invalid input. Please enter a valid number.",
+):
     """Read an integer, optionally enforcing an inclusive range."""
     while True:
         try:
             number = int(input(prompt).strip())
-            if minimum is not None and number < minimum:
-                raise ValueError
-            if maximum is not None and number > maximum:
-                raise ValueError
-            return number
         except ValueError:
             print("Invalid input. Please enter a valid number.")
+            continue
+
+        if (minimum is not None and number < minimum) or (
+            maximum is not None and number > maximum
+        ):
+            print(range_error)
+            continue
+
+        return number
 
 
 def show_menu():
@@ -57,11 +66,18 @@ def handle_add_pizza(cart):
     """Handle pizza selection and quantity input."""
     show_menu()
     pizza_choice = read_integer(
-        "Select pizza number: ", minimum=1, maximum=len(MENU)
+        "Select pizza number: ",
+        minimum=1,
+        maximum=len(MENU),
+        range_error="Invalid menu selection.",
     )
     pizza = MENU[pizza_choice - 1]
 
-    quantity = read_integer("Enter quantity: ", minimum=1)
+    quantity = read_integer(
+        "Enter quantity: ",
+        minimum=1,
+        range_error="Quantity must be greater than zero.",
+    )
 
     add_to_cart(cart, pizza, quantity)
     print(f"{pizza['name']} added to cart.")
@@ -138,9 +154,16 @@ def manage_cart(cart):
 
             show_cart(cart)
             number = read_integer(
-                "Enter item number: ", minimum=1, maximum=len(cart)
+                "Enter item number: ",
+                minimum=1,
+                maximum=len(cart),
+                range_error="Item not found.",
             )
-            quantity = read_integer("Enter new quantity: ", minimum=1)
+            quantity = read_integer(
+                "Enter new quantity: ",
+                minimum=1,
+                range_error="Quantity must be greater than zero.",
+            )
             update_cart_quantity(cart, number, quantity)
             print("Cart quantity updated.")
         elif choice == "3":
@@ -150,7 +173,10 @@ def manage_cart(cart):
 
             show_cart(cart)
             number = read_integer(
-                "Enter item number: ", minimum=1, maximum=len(cart)
+                "Enter item number: ",
+                minimum=1,
+                maximum=len(cart),
+                range_error="Item not found.",
             )
             remove_cart_item(cart, number)
             print("Item removed from cart.")

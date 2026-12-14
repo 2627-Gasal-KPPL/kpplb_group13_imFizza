@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "order_id": "FIZZ-001",
+    "customer_name": "Faza",
+    "items": [
+      {
+        "pizza_name": "Margherita",
+        "unit_price": 50000,
+        "quantity": 2,
+        "subtotal": 100000
+      }
+    ],
+    "total_price": 100000,
+    "status": "Prepared"
+  }
+]
