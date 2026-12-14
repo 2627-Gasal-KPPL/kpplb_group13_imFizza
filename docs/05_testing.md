@@ -26,7 +26,19 @@
 | T20 | R9 | `customer.py` | `3` -> `Budi` | Displays the order details and current preparation status for Budi | Displays the order details and current preparation status for Budi | Pass |
 | T21 | R9 | `customer.py` | `3` -> `Unknown` | `"No orders found for this name."` | `"No orders found for this name."` | Pass |
 
+
+## Run 2 (after fixing T03, T05, T09, T11, and T19)
+
+| ID | Actual | Result |
+|---|---|---|
+| T03 | `"Invalid menu selection."` | Pass |
+| T05 | `"Quantity must be greater than zero."` | Pass |
+| T09 | `"Item not found."` | Pass |
+| T11 | `"Quantity must be greater than zero."` | Pass |
+| T19 | `"Order is already prepared."` | Pass |
+
 ## Summary
 
 21 test cases.
 Run 1: 16 pass, 5 fail (T03, T05, T09, T11, T19).
+Run 2: all 21 pass.
